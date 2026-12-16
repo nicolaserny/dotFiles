@@ -7,19 +7,8 @@ return {
         { 'mason-org/mason.nvim' },
         { 'mason-org/mason-lspconfig.nvim' },
 
-        -- Autocompletion
-        'hrsh7th/nvim-cmp',
-        'hrsh7th/cmp-buffer',
-        'hrsh7th/cmp-path',
-        'saadparwaiz1/cmp_luasnip',
-        'hrsh7th/cmp-nvim-lsp',
-        'hrsh7th/cmp-nvim-lua',
-
-        -- Snippets
-        "L3MON4D3/LuaSnip",
-
-        -- Misc
-        'onsails/lspkind-nvim',
+        -- Completion (configured in completion.lua)
+        'saghen/blink.cmp',
 
         'j-hui/fidget.nvim',
     },
@@ -44,16 +33,10 @@ return {
             },
         })
 
-        -- Mason v2: Global LSP capabilities configuration
-        vim.lsp.config("*", {
-            capabilities = vim.tbl_deep_extend(
-                "force",
-                vim.lsp.protocol.make_client_capabilities(),
-                require("cmp_nvim_lsp").default_capabilities()
-            )
+        -- Advertise blink.cmp completion capabilities to every server
+        vim.lsp.config('*', {
+            capabilities = require('blink.cmp').get_lsp_capabilities(),
         })
-
-        local cmp = require('cmp')
 
         vim.api.nvim_create_autocmd('LspAttach', {
             desc = 'LSP actions',
@@ -85,47 +68,6 @@ return {
         -- sourcekit-lsp is provided by Xcode / Command Line Tools, not Mason
         vim.lsp.enable("sourcekit")
 
-        local lspkind = require 'lspkind'
-        local source_mapping = {
-            nvim_lsp = "[LSP]",
-            luasnip = "[Snip]",
-            buffer = "[Buffer]",
-        }
-        local cmp_select = { behavior = cmp.SelectBehavior.Select }
-
-        cmp.setup({
-            snippet = {
-                expand = function(args)
-                    require('luasnip').lsp_expand(args.body) -- For `luasnip` users.
-                end,
-            },
-            formatting = {
-                format = function(entry, vim_item)
-                    vim_item.kind = lspkind.presets.default[vim_item.kind]
-                    local menu = source_mapping[entry.source.name]
-                    vim_item.menu = menu
-                    return vim_item
-                end
-            },
-            mapping = cmp.mapping.preset.insert({
-                ['<C-p>'] = cmp.mapping.select_prev_item(cmp_select),
-                ['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
-                ['<CR>'] = cmp.mapping.confirm({ select = true }),
-                ["<C-Space>"] = cmp.mapping.complete(),
-                ['<Tab>'] = vim.NIL,
-                ['<S-Tab>'] = vim.NIL,
-                -- scroll up and down the documentation window
-                ['<C-u>'] = cmp.mapping.scroll_docs(-4),
-                ['<C-d>'] = cmp.mapping.scroll_docs(4),
-            }),
-            sources = cmp.config.sources({
-                { name = 'nvim_lsp' },
-                { name = 'luasnip' }, -- For luasnip users.
-            }, {
-                { name = 'buffer' },
-            })
-        })
-
         vim.diagnostic.config({
             virtual_text = true,
             signs = true,
@@ -141,7 +83,5 @@ return {
                 prefix = '',
             },
         })
-
-        vim.cmd [[highlight! default link CmpItemKind CmpItemMenuDefault]]
     end
 }
