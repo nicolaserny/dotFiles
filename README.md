@@ -20,8 +20,9 @@ Shows the state of Kiro CLI, Claude Code and OpenCode agents in tmux, like
 - Each window gets a dot for its most urgent agent (blocked, done, working, idle).
 - The right of the status bar counts agents per state across all sessions.
 - `prefix + a` opens a picker of all agents, blocked first, to jump to one.
-- A sound plays when an agent becomes blocked. Change it, or set it to `none`,
-  with `@agent_blocked_sound` in `tmux/.tmux.conf`.
+- A sound plays when an agent becomes blocked, and another when it finishes in
+  a pane you aren't looking at. Change them, or set them to `none`, with
+  `@agent_blocked_sound` and `@agent_done_sound` in `tmux/.tmux.conf`.
 
 Each agent calls `~/.local/scripts/tmux-agent-status` from its own hook system,
 which stores the state on the tmux pane (`@agent_status`). Outside tmux the

@@ -65,7 +65,10 @@ hook() {
         tmux set-option -pq -t "$TMUX_PANE" @agent_status "$state"
         [[ -n "$agent" ]] && tmux set-option -pq -t "$TMUX_PANE" @agent_name "$agent"
     fi
-    [[ "$state" == "blocked" ]] && play_sound "$(tmux show-option -gqv @agent_blocked_sound)"
+    case "$state" in
+        blocked) play_sound "$(tmux show-option -gqv @agent_blocked_sound)" ;;
+        done) play_sound "$(tmux show-option -gqv @agent_done_sound)" ;;
+    esac
     refresh
 }
 
