@@ -22,8 +22,6 @@ return {
         'onsails/lspkind-nvim',
 
         'j-hui/fidget.nvim',
-
-        'nvim-java/nvim-java',
     },
     config = function()
         require("conform").setup({
