@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# Track coding agent state (Kiro CLI, Claude Code, OpenCode) per tmux pane, herdr style.
+#
+#   tmux-agent-status hook <state> [agent]   called by agent hooks (reads event JSON on stdin)
+#   tmux-agent-status seen [pane]            mark a "done" pane as "idle" once looked at
+#   tmux-agent-status refresh                recompute the status-bar summary
+#   tmux-agent-status pick                   fzf picker to jump to an agent pane
+#
+# States: blocked (needs approval), working, done (finished, unseen), idle, clear (agent exited).
+# A pane whose foreground program is a shell is ignored, so a crashed agent leaves no stale state.
+
+SHELL_RE='^-?(zsh|bash|fish|sh|dash|ksh)$'
+
+log() {
+    if [[ -n "$TMUX_AGENT_STATUS_LOG" ]]; then
+        printf '%s %s\n' "$(date +%H:%M:%S)" "$*" >> "$TMUX_AGENT_STATUS_LOG"
+    fi
+}
+
+is_visible() {
+    local pane=$1
+    [[ "$(tmux display-message -p -t "$pane" '#{&&:#{pane_active},#{&&:#{window_active},#{session_attached}}}' 2>/dev/null)" == "1" ]]
+}
+
+refresh() {
+    local blocked=0 working=0 done=0 idle=0 cmd state
+    while IFS=$'\t' read -r cmd state; do
+        [[ "$cmd" =~ $SHELL_RE ]] && continue
+        case "$state" in
+            blocked) ((blocked++)) ;;
+            working) ((working++)) ;;
+            done) ((done++)) ;;
+            idle) ((idle++)) ;;
+        esac
+    done < <(tmux list-panes -a -F "#{pane_current_command}	#{@agent_status}" 2>/dev/null)
+
+    local out=""
+    ((blocked)) && out+="#[fg=red]● ${blocked} "
+    ((working)) && out+="#[fg=yellow]● ${working} "
+    ((done)) && out+="#[fg=blue]● ${done} "
+    ((idle)) && out+="#[fg=green]● ${idle} "
+    [[ -n "$out" ]] && out+="#[default]| "
+    tmux set-option -gq @agent_summary "$out"
+    for client in $(tmux list-clients -F '#{client_name}' 2>/dev/null); do
+        tmux refresh-client -S -t "$client" 2>/dev/null
+    done
+}
+
+hook() {
+    local state=$1 agent=$2 event=""
+    [[ -t 0 ]] || event=$(cat)
+    log "pane=$TMUX_PANE agent=$agent state=$state event=$event"
+    [[ -n "$TMUX" && -n "$TMUX_PANE" ]] || exit 0
+
+    if [[ "$state" == "done" ]] && is_visible "$TMUX_PANE"; then
+        state=idle
+    fi
+    # SessionStart can arrive after the first prompt; don't overwrite "working".
+    if [[ "$event" == *'"SessionStart"'* && "$(tmux display-message -p -t "$TMUX_PANE" '#{@agent_status}')" == "working" ]]; then
+        exit 0
+    fi
+    if [[ "$state" == "clear" ]]; then
+        tmux set-option -pqu -t "$TMUX_PANE" @agent_status \; set-option -pqu -t "$TMUX_PANE" @agent_name
+    else
+        tmux set-option -pq -t "$TMUX_PANE" @agent_status "$state"
+        [[ -n "$agent" ]] && tmux set-option -pq -t "$TMUX_PANE" @agent_name "$agent"
+    fi
+    [[ "$state" == "blocked" ]] && play_sound "$(tmux show-option -gqv @agent_blocked_sound)"
+    refresh
+}
+
+# Play a sound file without making the agent wait for it. Empty or "none" = silent.
+play_sound() {
+    local sound=$1
+    [[ -n "$sound" && "$sound" != "none" && -f "$sound" ]] || return 0
+    command -v afplay >/dev/null || return 0
+    nohup afplay "$sound" </dev/null >/dev/null 2>&1 &
+}
+
+seen() {
+    local pane=${1:-$(tmux display-message -p '#{pane_id}')}
+    if [[ "$(tmux display-message -p -t "$pane" '#{@agent_status}' 2>/dev/null)" == "done" ]]; then
+        tmux set-option -pq -t "$pane" @agent_status idle
+    fi
+    refresh
+}
+
+pick() {
+    local selected
+    selected=$(
+        tmux list-panes -a -F "#{pane_current_command}	#{@agent_status}	#{pane_id}	#{session_name}:#{window_index}.#{pane_index}	#{?#{@agent_name},#{@agent_name},agent}	#{b:pane_current_path}" |
+            awk -F'\t' -v shell_re="$SHELL_RE" '
+                $1 !~ shell_re && $2 != "" {
+                    rank = ($2 == "blocked") ? 0 : ($2 == "done") ? 1 : ($2 == "working") ? 2 : 3
+                    color = ($2 == "blocked") ? 31 : ($2 == "done") ? 34 : ($2 == "working") ? 33 : 32
+                    printf "%d\t%s\t\033[%dm● %-8s\033[0m %-24s %-9s %s\n", rank, $3, color, $2, $4, $5, $6
+                }' |
+            sort -t$'\t' -k1,1n |
+            cut -f2- |
+            fzf --ansi --delimiter='\t' --with-nth=2 --no-sort --reverse \
+                --prompt='agent> ' --preview='tmux capture-pane -ep -t {1}' --preview-window=down,60%
+    )
+    [[ -n "$selected" ]] || exit 0
+    local pane=${selected%%$'\t'*}
+    tmux switch-client -t "$pane" \; select-window -t "$pane" \; select-pane -t "$pane"
+}
+
+case "$1" in
+    hook) hook "$2" "$3" ;;
+    seen) seen "$2" ;;
+    refresh) refresh ;;
+    pick) pick ;;
+    *) echo "usage: $(basename "$0") {hook <state> [agent]|seen [pane]|refresh|pick}" >&2; exit 1 ;;
+esac

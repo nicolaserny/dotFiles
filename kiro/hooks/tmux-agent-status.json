@@ -1,0 +1,47 @@
+{
+    "version": "v1",
+    "hooks": [
+        {
+            "name": "tmux agent status: session start",
+            "trigger": "SessionStart",
+            "action": { "type": "command", "command": "~/.local/scripts/tmux-agent-status hook idle kiro" },
+            "timeout": 5
+        },
+        {
+            "name": "tmux agent status: prompt submitted",
+            "trigger": "UserPromptSubmit",
+            "action": { "type": "command", "command": "~/.local/scripts/tmux-agent-status hook working kiro" },
+            "timeout": 5
+        },
+        {
+            "name": "tmux agent status: tool use",
+            "trigger": "PreToolUse",
+            "action": { "type": "command", "command": "~/.local/scripts/tmux-agent-status hook working kiro" },
+            "timeout": 5
+        },
+        {
+            "name": "tmux agent status: tool done",
+            "trigger": "PostToolUse",
+            "action": { "type": "command", "command": "~/.local/scripts/tmux-agent-status hook working kiro" },
+            "timeout": 5
+        },
+        {
+            "name": "tmux agent status: waiting for approval",
+            "trigger": "PermissionRequest",
+            "action": { "type": "command", "command": "~/.local/scripts/tmux-agent-status hook blocked kiro" },
+            "timeout": 5
+        },
+        {
+            "name": "tmux agent status: turn finished",
+            "trigger": "Stop",
+            "action": { "type": "command", "command": "~/.local/scripts/tmux-agent-status hook done kiro" },
+            "timeout": 5
+        },
+        {
+            "name": "tmux agent status: session end",
+            "trigger": "SessionEnd",
+            "action": { "type": "command", "command": "~/.local/scripts/tmux-agent-status hook clear kiro" },
+            "timeout": 5
+        }
+    ]
+}
