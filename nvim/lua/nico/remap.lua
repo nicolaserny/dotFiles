@@ -21,6 +21,13 @@ vim.keymap.set('n', '<C-j>', '<C-w>j')
 vim.keymap.set('n', '<C-k>', '<C-w>k')
 vim.keymap.set('n', '<C-l>', '<C-w>l')
 
+-- Clear multicursors (default <C-l> is used for window navigation)
+local function clear_multicursors()
+    local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end
+vim.keymap.set('n', '<leader>mc', clear_multicursors, { desc = 'Clear multicursors' })
+
 -- terminal mode
 vim.keymap.set('t', '<C-c><C-c>', '<C-\\><C-n>')
 vim.keymap.set('t', '<C-h>', '<C-\\><C-N><C-w>h')
