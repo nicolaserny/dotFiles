@@ -36,9 +36,7 @@ return {
             end
         })
 
-        vim.keymap.set('n', '<leader>gd', ':Gvdiffsplit!<CR>')
-        vim.keymap.set('n', '<leader>gl', ':diffget //2<CR>')
-        vim.keymap.set('n', '<leader>gr', ':diffget //3<CR>')
+        -- Diffs and merge conflicts are handled by diffview (plugins/diffview.lua)
         vim.keymap.set('n', '<leader>gn', ']c')
         vim.keymap.set('n', '<leader>gp', '[c')
 
