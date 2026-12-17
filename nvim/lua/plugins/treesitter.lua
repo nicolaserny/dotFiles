@@ -32,5 +32,13 @@ return {
 			"swift",
 			"objc",
 		})
+
+		-- The main branch only installs parsers; highlighting must be started per buffer
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+			callback = function(args)
+				pcall(vim.treesitter.start, args.buf)
+			end,
+		})
 	end,
 }

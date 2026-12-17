@@ -27,7 +27,6 @@ vim.opt.undodir = home .. "/.vim/undodir"
 vim.opt.undofile = true
 vim.opt.wrap = false
 vim.opt.ruler = true
-vim.opt.history = 200
 vim.opt.smartindent = true
 vim.opt.showcmd = true    -- display incomplete commands
 vim.opt.wildmenu = true   -- display completion matches in a status line

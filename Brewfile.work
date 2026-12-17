@@ -1,47 +1,213 @@
+tap "anomalyco/tap"
+tap "auth0/auth0-cli"
 tap "homebrew/bundle"
-tap "homebrew/cask-fonts"
+tap "homebrew/cask"
 tap "isen-ng/dotnet-sdk-versions"
+tap "mobile-dev-inc/tap"
+tap "sst/opencode"
+tap "sst/tap", "https://github.com/anomalyco/homebrew-tap.git"
 tap "tabbyml/tabby"
-brew "jpeg-turbo"
+# Library for manipulating PNG images
 brew "libpng"
-brew "webp"
-brew "icu4c@76"
+# Core application library for C
 brew "glib"
+# JPEG image codec that aids compression and decompression
+brew "jpeg-turbo"
+# Image format providing lossless and lossy compression for web images
+brew "webp"
+# Tool for reverse engineering 3rd party, closed, binary Android apps
+brew "apktool"
+# Official Amazon AWS command-line interface
+brew "awscli"
+# Powerful, enterprise-ready, open source web server with automatic HTTPS
+brew "caddy"
+# Container Signing
+brew "cosign"
+# Get a file from an HTTP, HTTPS or FTP server
+brew "curl"
+# DuckDuckGo from the terminal
+brew "ddgr"
+# Tools to work with Android .dex and Java .class files
+brew "dex2jar"
+# Convert text between DOS, UNIX, and Mac formats
 brew "dos2unix"
+# Simple, fast and user-friendly alternative to find
 brew "fd"
+# Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# Library for manipulating fonts
+brew "fonttools"
+# Command-line fuzzy finder written in Go
 brew "fzf"
+# GitHub command-line tool
 brew "gh"
-brew "openjdk"
-brew "gradle"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Package compiler and linker metadata toolkit
 brew "pkgconf"
+# Kubernetes package manager
+brew "helm"
+# C/C++ and Java libraries for Unicode and globalization
+brew "icu4c@76"
+# Tools and libraries to manipulate images in select formats
 brew "imagemagick"
+# Dex to Java decompiler
+brew "jadx"
+# Lightweight and flexible command-line JSON processor
 brew "jq"
+# Modern load testing tool, using Go and JavaScript
+brew "k6"
+# Kubernetes CLI To Manage Your Clusters In Style!
+brew "k9s"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Package manager for the Lua programming language
 brew "luarocks"
-brew "maven"
+# Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-brew "pipx"
+# Protocol buffers (Google's data interchange format)
 brew "protobuf"
+# General-purpose speech recognition model
+brew "openai-whisper"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
+# PNG file optimizer
+brew "optipng"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# Paste PNG into files
+brew "pngpaste"
+# Ruby version manager
+brew "rbenv"
+# Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# CLI proxy to minimize LLM token consumption
+brew "rtk"
+# Powerful, clean, object-oriented scripting language
+brew "ruby"
+# Version control system designed to be a better CVS
 brew "subversion"
+# CLI for generating a Software Bill of Materials from container images
+brew "syft"
+# User interface to the TELNET protocol
 brew "telnet"
+# Tool to build, change, and version infrastructure
 brew "terraform"
+# Terminal multiplexer
 brew "tmux"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Image processing library
 brew "vips"
+# Watch files and take action when they change
 brew "watchman"
+# Internet file retriever
 brew "wget"
+# General-purpose lossless data-compression library
 brew "zlib"
+# Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-brew "tabbyml/tabby/tabby"
+# The AI coding agent built for the terminal.
+brew "anomalyco/tap/opencode", trusted: true
+# Tools for building Android applications
 cask "android-studio"
+# Open source IDE for exploring and testing APIs
 cask "bruno"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# Icon font for programming languages, tools and technology logos
 cask "font-devicons"
+# Monospaced coding typeface with ligatures for programming operators
 cask "font-fira-code"
+# Icon font for interface symbols and brand logos
 cask "font-fontawesome"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Humanist sans serif typeface for Latin, Greek and Cyrillic
 cask "font-open-sans"
+# Neo-grotesque sans serif typeface for Latin, Greek and Cyrillic
 cask "font-roboto"
+# Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
+# Kubernetes and container management on the desktop
 cask "rancher"
+vscode "apollographql.vscode-apollo"
+vscode "bbugh.change-color-format"
+vscode "bceskavich.theme-dracula-at-night"
+vscode "bierner.emojisense"
+vscode "bradlc.vscode-tailwindcss"
+vscode "christian-kohler.path-intellisense"
+vscode "codezombiech.gitignore"
+vscode "continue.continue"
+vscode "dbaeumer.vscode-eslint"
+vscode "dracula-theme.theme-dracula"
+vscode "eamodio.gitlens"
+vscode "esbenp.prettier-vscode"
+vscode "fabianlauer.vs-code-xml-format"
+vscode "formulahendry.code-runner"
+vscode "github.copilot"
+vscode "github.copilot-chat"
+vscode "github.vscode-pull-request-github"
+vscode "hashicorp.terraform"
+vscode "johnpapa.vscode-cloak"
+vscode "maxvanderschee.web-accessibility"
+vscode "mikestead.dotenv"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-kubernetes-tools.vscode-kubernetes-tools"
+vscode "ms-python.debugpy"
+vscode "ms-python.isort"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-toolsai.jupyter"
+vscode "ms-toolsai.jupyter-keymap"
+vscode "ms-toolsai.jupyter-renderers"
+vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "ms-vscode-remote.remote-ssh-edit"
+vscode "ms-vscode-remote.vscode-remote-extensionpack"
+vscode "ms-vscode.remote-explorer"
+vscode "ms-vscode.remote-server"
+vscode "nopjmp.fairyfloss"
+vscode "pkief.material-icon-theme"
+vscode "redhat.java"
+vscode "redhat.vscode-commons"
+vscode "redhat.vscode-yaml"
+vscode "saoudrizwan.claude-dev"
+vscode "sdras.night-owl"
+vscode "shopify.ruby-lsp"
+vscode "streetsidesoftware.code-spell-checker"
+vscode "styled-components.vscode-styled-components"
+vscode "tamasfe.even-better-toml"
+vscode "tyriar.lorem-ipsum"
+vscode "unifiedjs.vscode-mdx"
+vscode "visualstudioexptteam.intellicode-api-usage-examples"
+vscode "visualstudioexptteam.vscodeintellicode"
+vscode "vscjava.vscode-gradle"
+vscode "vscjava.vscode-java-debug"
+vscode "vscjava.vscode-java-dependency"
+vscode "vscjava.vscode-java-pack"
+vscode "vscjava.vscode-java-test"
+vscode "vscjava.vscode-maven"
+vscode "vscode-icons-team.vscode-icons"
+vscode "vscodevim.vim"
+vscode "waderyan.babelrc"
+vscode "wix.vscode-import-cost"
+vscode "zignd.html-css-class-completion"
+npm "@swmansion/argent"
+npm "corepack"
+npm "npm-check-updates"
+npm "yarn"
