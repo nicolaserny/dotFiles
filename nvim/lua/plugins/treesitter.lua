@@ -31,6 +31,9 @@ return {
 			"kotlin",
 			"swift",
 			"objc",
+			"gitcommit",
+			"git_rebase",
+			"diff",
 		})
 
 		-- The main branch only installs parsers; highlighting must be started per buffer
