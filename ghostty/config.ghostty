@@ -1,0 +1,39 @@
+# Ghostty config, modelled on the iTerm2 "Default" profile.
+# Install: ln -s "$PWD/ghostty" ~/.config/ghostty
+# Reload: cmd+shift+,   Check: ghostty +validate-config
+
+# --- Look (same as iTerm2) ---------------------------------------------------
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 16
+
+# Your iTerm2 colours are the Dracula preset. Same accent colours; the
+# background here is #282a36 (iTerm2: #1e1f29) and the bright colours are lighter.
+theme = Dracula
+
+window-width = 80
+window-height = 25
+macos-titlebar-style = native
+cursor-style = block
+cursor-style-blink = false
+
+# --- Behaviour (same as iTerm2) ----------------------------------------------
+copy-on-select = clipboard
+clipboard-read = allow
+clipboard-write = allow
+# keep the block cursor at the zsh prompt, like iTerm2
+shell-integration-features = no-cursor
+
+# --- Keyboard (French AZERTY) ------------------------------------------------
+# Same as iTerm2: left option is Alt/Meta (harpoon <M-h/j/k/l> in nvim),
+# right option types { } [ ] | \ ~ @ like on macOS.
+macos-option-as-alt = left
+
+# ctrl+^ (the dead ^ key right of P) sends C-^ (0x1e): nvim alternate buffer.
+# The dead key cannot produce a control code by itself, so bind the physical
+# key. Same byte inside and outside tmux.
+keybind = ctrl+bracket_left=text:\x1e
+# ctrl+6 (the § key) sends C-^ too, as on a US keyboard
+keybind = ctrl+digit_6=text:\x1e
+# ctrl+) sends C-] (0x1d), the tag jump your nvim maps <C-)> to.
+# Without this, ctrl+) has no legacy encoding and is lost inside tmux.
+keybind = ctrl+minus=text:\x1d

@@ -5,6 +5,15 @@
 - brew dump
 - nvim lua configuration
 
+## Ghostty
+
+Config modelled on the iTerm2 Default profile, for a French AZERTY keyboard.
+See `ghostty/config.ghostty`.
+
+```sh
+ln -s "$PWD/ghostty" ~/.config/ghostty
+```
+
 ## Agent status in tmux
 
 Shows the state of Kiro CLI, Claude Code and OpenCode agents in tmux, like
