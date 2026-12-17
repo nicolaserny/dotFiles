@@ -11,9 +11,20 @@ return {
     config = function()
         local actions = require "telescope.actions"
         local trouble = require("trouble.sources.telescope")
+        local previewers = require('telescope.previewers')
+
+        -- show images in the preview with snacks.nvim (Ghostty), text files as usual
+        local function preview_maker(filepath, bufnr, opts)
+            if Snacks.image.supports(filepath) then
+                Snacks.image.buf.attach(bufnr, { src = filepath })
+            else
+                previewers.buffer_previewer_maker(filepath, bufnr, opts)
+            end
+        end
 
         require('telescope').setup {
             defaults = {
+                buffer_previewer_maker = preview_maker,
                 mappings = {
                     i = {
                         ["<C-s>"] = actions.send_selected_to_qflist + actions.open_qflist,
