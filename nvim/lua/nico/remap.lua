@@ -16,6 +16,13 @@ vim.keymap.set('n', '<leader>bn', ':bn<cr>')
 vim.keymap.set('n', '<leader>bp', ':bp<cr>')
 vim.keymap.set('n', '<leader>bd', ':bd<cr>')
 
+-- built-in undo tree (Neovim 0.12+), loaded on first use
+local function toggle_undotree()
+    vim.cmd.packadd('nvim.undotree')
+    require('undotree').open()
+end
+vim.keymap.set('n', '<leader>u', toggle_undotree, { desc = 'Toggle undo tree' })
+
 vim.keymap.set('n', '<C-h>', '<C-w>h')
 vim.keymap.set('n', '<C-j>', '<C-w>j')
 vim.keymap.set('n', '<C-k>', '<C-w>k')
